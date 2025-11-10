@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能聊天机器人</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 智能聊天助手</h1>
+            <p>使用 Flask 构建 · 支持打字机效果 · 支持推理过程显示 </p>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- 初始欢迎消息 -->
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-text">你好！我是一个聊天机器人，有什么可以帮你的吗？</div>
+                        <div class="message-time" id="initialTime">{{ current_time }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-group">
+                    <input type="text" id="messageInput" placeholder="输入你的消息..." autocomplete="off">
+                    <button id="sendButton">发送</button>
+                </div>
+                <div class="hint">按 Enter 发送消息 · 机器人回复将优先使用特定知识库内容回复你</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>使用 Flask + HTML/CSS/JavaScript 构建</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

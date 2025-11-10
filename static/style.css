@@ -1,0 +1,1110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.chat-container {
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 20px;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 10px;
+}
+
+.user-message .message-avatar {
+    background: #4facfe;
+    order: 2;
+}
+
+.bot-message .message-avatar {
+    background: #764ba2;
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    position: relative;
+}
+
+.user-message .message-content {
+    background: #4facfe;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.bot-message .message-content {
+    background: #e9ecef;
+    color: #333;
+    border-bottom-left-radius: 5px;
+}
+
+.message-text {
+    margin-bottom: 5px;
+}
+
+.message-time {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.chat-input-container {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+.input-group {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+#messageInput {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+#messageInput:focus {
+    border-color: #4facfe;
+}
+
+#sendButton {
+    background: #4facfe;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 0 25px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+#sendButton:hover {
+    background: #3a9df5;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #888;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* 滚动条样式 */
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 打字机光标效果 */
+.typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.2em;
+    background-color: #333;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* 禁用状态样式 */
+#messageInput:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+#sendButton:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* 代码块样式 */
+.code-block {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    line-height: 1.4;
+    position: relative;
+    display: flex;
+}
+
+.line-numbers {
+    color: #6c6c6c;
+    padding-right: 15px;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #444;
+    min-width: 40px;
+}
+
+.line-number {
+    padding: 0 5px;
+}
+
+.code-content {
+    flex: 1;
+    padding-left: 15px;
+    overflow-x: auto;
+}
+
+/* 语法高亮 */
+.keyword {
+    color: #ff79c6;
+    font-weight: bold;
+}
+
+.type {
+    color: #8be9fd;
+}
+
+.builtin {
+    color: #50fa7b;
+}
+
+.string {
+    color: #f1fa8c;
+}
+
+.comment {
+    color: #6272a4;
+    font-style: italic;
+}
+
+/* HTML 内容样式 */
+.message-text h1, 
+.message-text h2, 
+.message-text h3, 
+.message-text h4, 
+.message-text h5, 
+.message-text h6 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.message-text h1 {
+    font-size: 1.5em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.message-text h2 {
+    font-size: 1.3em;
+}
+
+.message-text p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.message-text ul, 
+.message-text ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.message-text li {
+    margin: 4px 0;
+}
+
+.message-text blockquote {
+    border-left: 4px solid #4facfe;
+    padding-left: 15px;
+    margin: 10px 0;
+    color: #666;
+    font-style: italic;
+}
+
+.message-text table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.message-text th, 
+.message-text td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.message-text th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.message-text a {
+    color: #4facfe;
+    text-decoration: none;
+}
+
+.message-text a:hover {
+    text-decoration: underline;
+}
+
+.message-text strong {
+    font-weight: bold;
+}
+
+.message-text em {
+    font-style: italic;
+}
+
+.message-text code:not(.code-block code) {
+    background-color: #f5f5f5;
+    color: #e74c3c;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        border-radius: 10px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .message-content {
+        max-width: 85%;
+    }
+    
+    .chat-container {
+        height: 400px;
+    }
+    
+    .code-block {
+        font-size: 0.8em;
+    }
+    
+    .line-numbers {
+        min-width: 30px;
+    }
+}
+
+/* 添加到现有的CSS文件中 */
+
+/* 思考中消息样式 */
+.thinking-message .message-content {
+    background: #e9ecef;
+    color: #666;
+}
+
+.thinking-text {
+    display: flex;
+    align-items: center;
+}
+
+.thinking-dots {
+    margin-right: 4px;
+}
+
+.thinking-dots + span {
+    animation: thinkingDot 1.5s infinite;
+    opacity: 0;
+}
+
+.thinking-dots + span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dots + span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes thinkingDot {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* 错误消息样式 */
+.error-message .message-content {
+    background: #ffe6e6;
+    color: #d63031;
+    border: 1px solid #ffcccc;
+}
+
+.error-message .message-avatar {
+    background: #d63031;
+}
+
+/* 淡出动画 */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* 添加到现有的CSS文件中 */
+
+/* 思考中消息样式 */
+.thinking-message .message-content {
+    background: #e9ecef;
+    color: #666;
+}
+
+.thinking-text {
+    display: flex;
+    align-items: center;
+}
+
+.thinking-dots {
+    margin-right: 4px;
+}
+
+.thinking-dots + span {
+    animation: thinkingDot 1.5s infinite;
+    opacity: 0;
+}
+
+.thinking-dots + span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dots + span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes thinkingDot {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* 错误消息样式 */
+.error-message .message-content {
+    background: #ffe6e6;
+    color: #d63031;
+    border: 1px solid #ffcccc;
+}
+
+.error-message .message-avatar {
+    background: #d63031;
+}
+
+/* 淡出动画 */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* 预测操作样式 */
+.predicted-actions {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.actions-title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.actions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-button {
+    background-color: white;
+    border: 1px solid #4facfe;
+    color: #4facfe;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.action-button:hover {
+    background-color: #4facfe;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(79, 172, 254, 0.3);
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+/* 响应式设计 - 预测操作 */
+@media (max-width: 600px) {
+    .actions-list {
+        flex-direction: column;
+    }
+    
+    .action-button {
+        max-width: 100%;
+    }
+}
+
+/* 添加到现有的CSS文件中 */
+
+/* 思考中消息样式 */
+.thinking-message .message-content {
+    background: #e9ecef;
+    color: #666;
+}
+
+.thinking-text {
+    display: flex;
+    align-items: center;
+}
+
+.thinking-dots {
+    margin-right: 4px;
+}
+
+.thinking-dots + span {
+    animation: thinkingDot 1.5s infinite;
+    opacity: 0;
+}
+
+.thinking-dots + span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dots + span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes thinkingDot {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* 错误消息样式 */
+.error-message .message-content {
+    background: #ffe6e6;
+    color: #d63031;
+    border: 1px solid #ffcccc;
+}
+
+.error-message .message-avatar {
+    background: #d63031;
+}
+
+/* 淡出动画 */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* 预测操作样式 */
+.predicted-actions {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.actions-title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.actions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-button {
+    background-color: white;
+    border: 1px solid #4facfe;
+    color: #4facfe;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.action-button:hover {
+    background-color: #4facfe;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(79, 172, 254, 0.3);
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+/* Markdown 表格样式 */
+.markdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.markdown-table th,
+.markdown-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.markdown-table th {
+    background-color: #f5f7fa;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.markdown-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Markdown 列表样式 */
+.markdown-list {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.markdown-list ul,
+.markdown-list ol {
+    margin: 5px 0;
+    padding-left: 20px;
+}
+
+.markdown-list li {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* 内联代码样式 */
+.inline-code {
+    background-color: #f1f3f4;
+    color: #e74c3c;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85em;
+    border: 1px solid #e0e0e0;
+}
+
+/* 内联格式样式 */
+.message-text strong {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.message-text em {
+    font-style: italic;
+    color: #555;
+}
+
+.message-text del {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* 代码块样式 */
+.code-block {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    line-height: 1.4;
+    position: relative;
+    display: flex;
+}
+
+.line-numbers {
+    color: #6c6c6c;
+    padding-right: 15px;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #444;
+    min-width: 40px;
+}
+
+.line-number {
+    padding: 0 5px;
+}
+
+.code-content {
+    flex: 1;
+    padding-left: 15px;
+    overflow-x: auto;
+}
+
+/* 语法高亮 */
+.keyword {
+    color: #ff79c6;
+    font-weight: bold;
+}
+
+.type {
+    color: #8be9fd;
+}
+
+.builtin {
+    color: #50fa7b;
+}
+
+.string {
+    color: #f1fa8c;
+}
+
+.comment {
+    color: #6272a4;
+    font-style: italic;
+}
+
+/* 响应式设计 - 预测操作 */
+@media (max-width: 600px) {
+    .actions-list {
+        flex-direction: column;
+    }
+    
+    .action-button {
+        max-width: 100%;
+    }
+    
+    .markdown-table {
+        font-size: 0.8em;
+    }
+    
+    .markdown-table th,
+    .markdown-table td {
+        padding: 6px 8px;
+    }
+}
+
+/* 添加到现有的CSS文件中 */
+
+/* 思考中消息样式 */
+.thinking-message .message-content {
+    background: #e9ecef;
+    color: #666;
+}
+
+.thinking-text {
+    display: flex;
+    align-items: center;
+}
+
+.thinking-dots {
+    margin-right: 4px;
+}
+
+.thinking-dots + span {
+    animation: thinkingDot 1.5s infinite;
+    opacity: 0;
+}
+
+.thinking-dots + span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-dots + span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes thinkingDot {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* 错误消息样式 */
+.error-message .message-content {
+    background: #ffe6e6;
+    color: #d63031;
+    border: 1px solid #ffcccc;
+}
+
+.error-message .message-avatar {
+    background: #d63031;
+}
+
+/* 淡出动画 */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+/* 预测操作样式 */
+.predicted-actions {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.actions-title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.actions-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-button {
+    background-color: white;
+    border: 1px solid #4facfe;
+    color: #4facfe;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.action-button:hover {
+    background-color: #4facfe;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(79, 172, 254, 0.3);
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+/* Markdown 段落样式 */
+.message-text p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* Markdown 标题样式 */
+.markdown-h1 {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin: 15px 0 10px 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #4facfe;
+    padding-bottom: 5px;
+}
+
+.markdown-h2 {
+    font-size: 1.3em;
+    font-weight: 600;
+    margin: 13px 0 8px 0;
+    color: #34495e;
+}
+
+.markdown-h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin: 10px 0 6px 0;
+    color: #2c3e50;
+    background-color: #f8f9fa;
+    padding: 5px 10px;
+    border-left: 4px solid #4facfe;
+}
+
+/* Markdown 分隔线样式 */
+.markdown-hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.1), rgba(0,0,0,0));
+    margin: 15px 0;
+}
+
+/* Markdown 表格样式 */
+.markdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.9em;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.markdown-table th,
+.markdown-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.markdown-table th {
+    background-color: #f5f7fa;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.markdown-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Markdown 列表样式 */
+.markdown-list {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.markdown-list ul,
+.markdown-list ol {
+    margin: 5px 0;
+    padding-left: 20px;
+}
+
+.markdown-list li {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* 内联代码样式 */
+.inline-code {
+    background-color: #f1f3f4;
+    color: #e74c3c;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85em;
+    border: 1px solid #e0e0e0;
+}
+
+/* 内联格式样式 */
+.message-text strong {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.message-text em {
+    font-style: italic;
+    color: #555;
+}
+
+.message-text del {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* 代码块样式 */
+.code-block {
+    background-color: #2d2d2d;
+    color: #f8f8f2;
+    border-radius: 5px;
+    padding: 15px;
+    margin: 10px 0;
+    overflow-x: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+    line-height: 1.4;
+    position: relative;
+    display: flex;
+}
+
+.line-numbers {
+    color: #6c6c6c;
+    padding-right: 15px;
+    text-align: right;
+    user-select: none;
+    border-right: 1px solid #444;
+    min-width: 40px;
+}
+
+.line-number {
+    padding: 0 5px;
+}
+
+.code-content {
+    flex: 1;
+    padding-left: 15px;
+    overflow-x: auto;
+}
+
+/* 语法高亮 */
+.keyword {
+    color: #ff79c6;
+    font-weight: bold;
+}
+
+.type {
+    color: #8be9fd;
+}
+
+.builtin {
+    color: #50fa7b;
+}
+
+.string {
+    color: #f1fa8c;
+}
+
+.comment {
+    color: #6272a4;
+    font-style: italic;
+}
+
+/* 响应式设计 - 预测操作 */
+@media (max-width: 600px) {
+    .actions-list {
+        flex-direction: column;
+    }
+    
+    .action-button {
+        max-width: 100%;
+    }
+    
+    .markdown-table {
+        font-size: 0.8em;
+    }
+    
+    .markdown-table th,
+    .markdown-table td {
+        padding: 6px 8px;
+    }
+    
+    .markdown-h1 {
+        font-size: 1.3em;
+    }
+    
+    .markdown-h2 {
+        font-size: 1.2em;
+    }
+    
+    .markdown-h3 {
+        font-size: 1.1em;
+    }
+}
+
+/* 其他现有样式保持不变 */
+
